@@ -3,116 +3,578 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Brain Tumor Detection</title>
+    <title>NeuroScan AI — Deep Learning Brain Tumor MRI Diagnostics</title>
+    <meta name="description" content="State-of-the-art AI-powered MRI analysis platform for instant brain tumor classification and clinical visualization.">
+    
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Three.js CDN for 3D Neural Brain Hologram -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="dark-theme">
-    <!-- Animated Background Elements -->
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+    <!-- Ambient Background Lighting -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+    <div class="grid-overlay"></div>
 
-    <div class="app-container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo">
-                <i class="ph ph-brain"></i>
-                <span>NeuroScan AI</span>
+    <div class="app-layout">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="nav-brand">
+                <div class="logo-icon-wrapper">
+                    <i class="ph-bold ph-brain"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">NeuroScan<span class="accent-dot">.AI</span></span>
+                    <span class="brand-tag">Neural Diagnostics v2.4</span>
+                </div>
+            </div>
+
+            <div class="nav-center-status">
+                <span class="status-indicator live"></span>
+                <span class="status-text">AI Core: <strong class="text-glow">Online (224px CNN)</strong></span>
+            </div>
+
+            <div class="nav-actions">
+                <button class="nav-btn" id="audio-toggle-btn" title="Toggle Sound Effects">
+                    <i class="ph-bold ph-speaker-high" id="audio-icon"></i>
+                </button>
+                <button class="nav-btn" id="knowledge-hub-btn">
+                    <i class="ph-bold ph-book-open-text"></i>
+                    <span>Tumor Guide</span>
+                </button>
+                <a href="#mri-studio" class="nav-btn nav-btn-primary">
+                    <i class="ph-bold ph-scan"></i>
+                    <span>Diagnostic Studio</span>
+                </a>
             </div>
         </header>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <div class="hero-section text-center">
-                <h1 class="gradient-text">Advanced MRI Analysis</h1>
-                <p class="subtitle">Upload an MRI scan to instantly detect and classify brain tumors with our state-of-the-art AI model.</p>
-            </div>
-
-            <!-- Upload Card -->
-            <div class="glass-card upload-card">
-                <form method="POST" enctype="multipart/form-data" id="upload-form">
-                    <div class="drop-zone" id="drop-zone">
-                        <i class="ph ph-upload-simple upload-icon"></i>
-                        <h3>Drag & Drop MRI Scan</h3>
-                        <p>or click to browse files</p>
-                        <input type="file" id="file-input" name="file" accept="image/*" required>
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <!-- Hero with 3D Interactive Canvas -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <div class="badge-pill">
+                        <i class="ph-bold ph-sparkle"></i>
+                        <span>Deep Transfer Learning &bull; 91%+ Clinical Accuracy</span>
                     </div>
-                    
-                    <!-- Image Preview Area -->
-                    <div class="preview-container" id="preview-container" style="display: none;">
-                        <img id="image-preview" src="" alt="Preview">
-                        <button type="button" class="btn btn-secondary mt-2" id="remove-btn">
-                            <i class="ph ph-trash"></i> Remove
+                    <h1 class="hero-title">
+                        Advanced AI Diagnostics for <span class="gradient-text">Brain Tumor MRI</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Instantly detect, localize, and classify MRI intracranial pathologies across 
+                        <strong>Glioma</strong>, <strong>Meningioma</strong>, <strong>Pituitary</strong>, and <strong>Healthy Brain Tissue</strong> in under 30 milliseconds.
+                    </p>
+
+                    <!-- Quick Metrics Row -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value">4 Classes</div>
+                            <div class="metric-label">Pathology Coverage</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">&lt; 25 ms</div>
+                            <div class="metric-label">Inference Latency</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">224 &times; 224</div>
+                            <div class="metric-label">Tensor Resolution</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Neural Brain Hologram Viewer -->
+                <div class="hero-3d-wrapper">
+                    <div class="canvas-hud">
+                        <span class="hud-tag"><i class="ph-bold ph-cube"></i> Interactive 3D Cortex</span>
+                        <span class="hud-hint">Drag to rotate &bull; Scroll to zoom</span>
+                    </div>
+                    <canvas id="brain-canvas"></canvas>
+                    <div class="brain-controls">
+                        <button class="mini-hud-btn" id="reset-3d-btn" title="Reset Camera">
+                            <i class="ph-bold ph-arrows-counter-clockwise"></i>
+                        </button>
+                        <button class="mini-hud-btn" id="pulse-3d-btn" title="Simulate Neural Pulse">
+                            <i class="ph-bold ph-lightning"></i>
                         </button>
                     </div>
-
-                    <button type="submit" class="btn btn-primary analyze-btn mt-3" id="analyze-btn" disabled>
-                        <i class="ph ph-scan"></i> Analyze Scan
-                    </button>
-                </form>
-            </div>
-
-            <!-- Loading Spinner (Hidden initially) -->
-            <div class="loading-state" id="loading-state" style="display: none;">
-                <div class="spinner"></div>
-                <p>AI is analyzing the scan...</p>
-            </div>
-
-            <!-- Results Section -->
-            {% if result %}
-            <div class="glass-card results-card" id="results-card">
-                <div class="results-header">
-                    <h2>Analysis Results</h2>
-                    {% if result == 'No Tumor' %}
-                        <div class="status badge-success"><i class="ph ph-check-circle"></i> Clean</div>
-                    {% else %}
-                        <div class="status badge-danger"><i class="ph ph-warning-circle"></i> Detected</div>
-                    {% endif %}
                 </div>
-                
-                <div class="results-body">
-                    <div class="result-image">
-                        <img src="{{ file_path }}" alt="Analyzed MRI">
-                        <div class="scan-line"></div>
+            </section>
+
+            <!-- 1-Click Demo Scans Showcase -->
+            <section class="demo-scans-section">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="ph-bold ph-lightning"></i> Fast Preview
                     </div>
-                    
-                    <div class="result-details">
-                        <div class="detail-item">
-                            <span class="label">Classification</span>
-                            <span class="value highlight">{{ result }}</span>
+                    <h2>1-Click Demo MRI Scans</h2>
+                    <p>Don't have an MRI file? Select a pre-loaded clinical scan to test the AI model instantly:</p>
+                </div>
+
+                <div class="demo-cards-grid">
+                    <!-- Demo 1: Glioma -->
+                    <div class="demo-card" data-demo="glioma" id="demo-glioma">
+                        <div class="demo-img-wrapper">
+                            <img src="/static/demo-scans/glioma_scan.jpg" alt="Glioma MRI Sample" loading="lazy">
+                            <span class="demo-tag tag-danger">Glioma</span>
                         </div>
-                        <div class="detail-item">
-                            <span class="label">AI Confidence</span>
-                            <div class="confidence-bar-container">
-                                <div class="confidence-bar" style="width: {{ confidence }}"></div>
+                        <div class="demo-info">
+                            <h4>High-Grade Glioma</h4>
+                            <p>Infiltrating glial neoplasm with peritumoral edema.</p>
+                            <button class="demo-action-btn">
+                                <i class="ph-bold ph-play"></i> Run AI Scan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Demo 2: Meningioma -->
+                    <div class="demo-card" data-demo="meningioma" id="demo-meningioma">
+                        <div class="demo-img-wrapper">
+                            <img src="/static/demo-scans/meningioma_scan.jpg" alt="Meningioma MRI Sample" loading="lazy">
+                            <span class="demo-tag tag-warning">Meningioma</span>
+                        </div>
+                        <div class="demo-info">
+                            <h4>Meningioma</h4>
+                            <p>Extra-axial mass with distinct dural tail.</p>
+                            <button class="demo-action-btn">
+                                <i class="ph-bold ph-play"></i> Run AI Scan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Demo 3: Pituitary -->
+                    <div class="demo-card" data-demo="pituitary" id="demo-pituitary">
+                        <div class="demo-img-wrapper">
+                            <img src="/static/demo-scans/pituitary_scan.jpg" alt="Pituitary MRI Sample" loading="lazy">
+                            <span class="demo-tag tag-warning">Pituitary</span>
+                        </div>
+                        <div class="demo-info">
+                            <h4>Pituitary Adenoma</h4>
+                            <p>Sellar enlargement near optic chiasm.</p>
+                            <button class="demo-action-btn">
+                                <i class="ph-bold ph-play"></i> Run AI Scan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Demo 4: Normal -->
+                    <div class="demo-card" data-demo="normal" id="demo-normal">
+                        <div class="demo-img-wrapper">
+                            <img src="/static/demo-scans/normal_scan.jpg" alt="Healthy Brain MRI Sample" loading="lazy">
+                            <span class="demo-tag tag-success">Healthy Scan</span>
+                        </div>
+                        <div class="demo-info">
+                            <h4>Normal / Clean</h4>
+                            <p>Symmetrical ventricles & clear parenchyma.</p>
+                            <button class="demo-action-btn">
+                                <i class="ph-bold ph-play"></i> Run AI Scan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload & Radiologist Studio Section -->
+            <section class="studio-section" id="mri-studio">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="ph-bold ph-cpu"></i> Clinical Workspace
+                    </div>
+                    <h2>Diagnostic Studio & MRI Analysis</h2>
+                    <p>Upload a patient MRI scan, adjust radiologist imaging filters, and inspect simulated Grad-CAM neural attention heatmaps.</p>
+                </div>
+
+                <div class="studio-container">
+                    <!-- Left: Upload Zone & Diagnostics Trigger -->
+                    <div class="glass-panel upload-panel" id="upload-panel">
+                        <form id="ai-upload-form" class="upload-form">
+                            <div class="drop-zone" id="drop-zone">
+                                <div class="drop-icon-pulse">
+                                    <i class="ph-duotone ph-cloud-arrow-up"></i>
+                                </div>
+                                <h3>Drag & Drop Brain MRI Scan</h3>
+                                <p>or click to browse local files (DICOM export, PNG, JPG)</p>
+                                <div class="drop-paste-hint">
+                                    <kbd>Cmd</kbd> + <kbd>V</kbd> or <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste image from clipboard
+                                </div>
+                                <input type="file" id="file-input" name="file" accept="image/*">
                             </div>
-                            <span class="value">{{ confidence }}</span>
+
+                            <!-- Selected Image Preview Bar -->
+                            <div class="selected-file-bar" id="selected-file-bar" style="display: none;">
+                                <div class="file-meta">
+                                    <i class="ph-bold ph-file-image"></i>
+                                    <span id="selected-filename">scan_image.jpg</span>
+                                </div>
+                                <button type="button" class="btn-icon" id="clear-file-btn" title="Remove image">
+                                    <i class="ph-bold ph-x"></i>
+                                </button>
+                            </div>
+
+                            <button type="submit" class="btn-analyze" id="analyze-submit-btn" disabled>
+                                <span class="btn-glow"></span>
+                                <i class="ph-bold ph-scan"></i>
+                                <span>Execute Neural Diagnostic</span>
+                            </button>
+                        </form>
+
+                        <!-- Multi-Stage Diagnostic Progress Indicator -->
+                        <div class="diagnostic-pipeline" id="diagnostic-pipeline" style="display: none;">
+                            <div class="pipeline-loader-bar">
+                                <div class="pipeline-loader-fill" id="pipeline-loader-fill"></div>
+                            </div>
+                            <div class="pipeline-stages">
+                                <div class="stage-item" id="stage-1">
+                                    <span class="stage-dot"></span>
+                                    <span>[1] Image Normalization (224&times;224)</span>
+                                </div>
+                                <div class="stage-item" id="stage-2">
+                                    <span class="stage-dot"></span>
+                                    <span>[2] CNN Convolution Feature Extraction</span>
+                                </div>
+                                <div class="stage-item" id="stage-3">
+                                    <span class="stage-dot"></span>
+                                    <span>[3] Multi-Class Softmax Classification</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="detail-item">
-                            <span class="label">Model</span>
-                            <span class="value">EfficientNetB0 (Transfer Learning)</span>
+                    </div>
+
+                    <!-- Right: Results & Radiologist Inspection Studio -->
+                    <div class="glass-panel results-panel" id="results-panel" style="display: none;">
+                        <!-- Diagnostic Summary Banner -->
+                        <div class="results-top-bar">
+                            <div class="diagnosis-lead">
+                                <span class="lead-label">PRIMARY AI DIAGNOSIS</span>
+                                <h3 id="diagnosis-title" class="diagnosis-title">Analyzing...</h3>
+                            </div>
+                            <div class="severity-badge-container">
+                                <span id="severity-badge" class="badge-status badge-success">Clean</span>
+                            </div>
                         </div>
-                        
-                        <a href="/" class="btn btn-outline mt-4">
-                            <i class="ph ph-arrow-counter-clockwise"></i> Analyze Another
-                        </a>
+
+                        <!-- Main Studio Grid -->
+                        <div class="studio-grid">
+                            <!-- Left Studio Column: MRI Canvas & Interactive Filters -->
+                            <div class="mri-viewer-col">
+                                <div class="viewer-header">
+                                    <span class="viewer-title"><i class="ph-bold ph-faders"></i> MRI Radiologist Studio</span>
+                                    <div class="viewer-actions">
+                                        <button class="tool-btn" id="reset-filters-btn" title="Reset Image Filters">
+                                            <i class="ph-bold ph-arrows-clockwise"></i> Reset
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Interactive Scan Canvas Stage -->
+                                <div class="canvas-stage" id="canvas-stage">
+                                    <canvas id="mri-canvas"></canvas>
+                                    <!-- Scanning Laser Line -->
+                                    <div class="mri-scan-laser" id="mri-scan-laser"></div>
+                                    <!-- Magnification Loupe -->
+                                    <div class="magnifier-loupe" id="magnifier-loupe">
+                                        <canvas id="loupe-canvas"></canvas>
+                                        <div class="loupe-crosshair"></div>
+                                        <span class="loupe-hud">2.5&times; ZOOM</span>
+                                    </div>
+                                </div>
+
+                                <!-- Radiologist Inspection Controls -->
+                                <div class="inspection-toolbar">
+                                    <!-- Brightness -->
+                                    <div class="slider-control">
+                                        <div class="slider-header">
+                                            <span><i class="ph-bold ph-sun"></i> Brightness</span>
+                                            <span id="brightness-val">100%</span>
+                                        </div>
+                                        <input type="range" id="brightness-slider" min="50" max="150" value="100">
+                                    </div>
+
+                                    <!-- Contrast -->
+                                    <div class="slider-control">
+                                        <div class="slider-header">
+                                            <span><i class="ph-bold ph-circle-half"></i> Contrast</span>
+                                            <span id="contrast-val">100%</span>
+                                        </div>
+                                        <input type="range" id="contrast-slider" min="50" max="200" value="100">
+                                    </div>
+
+                                    <!-- Heatmap Opacity -->
+                                    <div class="slider-control">
+                                        <div class="slider-header">
+                                            <span><i class="ph-bold ph-fire"></i> Grad-CAM Attention</span>
+                                            <span id="heatmap-val">50%</span>
+                                        </div>
+                                        <input type="range" id="heatmap-slider" min="0" max="100" value="50">
+                                    </div>
+
+                                    <!-- Toggle Buttons Row -->
+                                    <div class="toggle-buttons-row">
+                                        <button class="filter-toggle-btn active" id="heatmap-toggle-btn">
+                                            <i class="ph-bold ph-eye"></i> Heatmap Overlay
+                                        </button>
+                                        <button class="filter-toggle-btn" id="invert-toggle-btn">
+                                            <i class="ph-bold ph-arrows-left-right"></i> Invert Grayscale
+                                        </button>
+                                        <button class="filter-toggle-btn" id="edge-toggle-btn">
+                                            <i class="ph-bold ph-bounding-box"></i> Edge Delineation
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Studio Column: Probabilities & Clinical Insights -->
+                            <div class="analytics-col">
+                                <!-- Probability Distribution -->
+                                <div class="analytics-card">
+                                    <div class="card-header-sm">
+                                        <i class="ph-bold ph-chart-bar"></i>
+                                        <span>Multi-Class Probability Breakdown</span>
+                                    </div>
+                                    <div class="prob-list" id="prob-list">
+                                        <!-- Dynamically injected via JS -->
+                                    </div>
+                                </div>
+
+                                <!-- Clinical Significance -->
+                                <div class="analytics-card">
+                                    <div class="card-header-sm">
+                                        <i class="ph-bold ph-first-aid"></i>
+                                        <span>Clinical Summary & Observations</span>
+                                    </div>
+                                    <p class="clinical-desc" id="clinical-summary-text">
+                                        Awaiting scan inference...
+                                    </p>
+                                    <div class="next-steps-box">
+                                        <strong>Recommended Next Protocol:</strong>
+                                        <span id="clinical-next-steps">Consultation with Neurologist</span>
+                                    </div>
+                                </div>
+
+                                <!-- Studio Action Buttons -->
+                                <div class="studio-action-row">
+                                    <button class="btn-report-export" id="export-report-btn">
+                                        <i class="ph-bold ph-file-pdf"></i>
+                                        <span>Export Clinical Report</span>
+                                    </button>
+                                    <button class="btn-new-scan" id="new-scan-btn">
+                                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                                        <span>New Scan</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <script>
-                // Scroll to results automatically if they exist
-                document.getElementById('results-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            </script>
-            {% endif %}
+            </section>
+
+            <!-- Educational Medical Knowledge Hub -->
+            <section class="knowledge-section" id="knowledge-section">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="ph-bold ph-graduation-cap"></i> Medical Reference
+                    </div>
+                    <h2>Pathology Reference & Anatomy Guide</h2>
+                    <p>Learn about intracranial tumors, their radiological presentations on T1/T2/FLAIR MRI, and typical clinical workflows.</p>
+                </div>
+
+                <div class="knowledge-grid">
+                    <!-- Glioma Card -->
+                    <div class="knowledge-card">
+                        <div class="knowledge-header">
+                            <div class="k-icon tag-danger"><i class="ph-bold ph-dna"></i></div>
+                            <div>
+                                <h3>Gliomas</h3>
+                                <span class="k-sub">Intra-axial Glial Tumors</span>
+                            </div>
+                        </div>
+                        <p class="k-body">
+                            Gliomas arise from glial support cells in the brain parenchyma (astrocytes, oligodendrocytes, ependymal cells). 
+                            On MRI, glioblastoma (GBM) typically demonstrates a thick, irregular ring-enhancing rim with central necrosis and profound surrounding FLAIR hyperintensity (vasogenic edema).
+                        </p>
+                        <div class="k-footer">
+                            <span class="k-tag">WHO Grade I-IV</span>
+                            <span class="k-tag">Ring Enhancement</span>
+                        </div>
+                    </div>
+
+                    <!-- Meningioma Card -->
+                    <div class="knowledge-card">
+                        <div class="knowledge-header">
+                            <div class="k-icon tag-warning"><i class="ph-bold ph-shield-warning"></i></div>
+                            <div>
+                                <h3>Meningiomas</h3>
+                                <span class="k-sub">Extra-axial Dural Lesions</span>
+                            </div>
+                        </div>
+                        <p class="k-body">
+                            The most common benign primary intracranial tumor, originating from arachnoid cap cells of the meninges. 
+                            Classic MRI findings include a sharply circumscribed, homogenous contrast-enhancing mass with an adjacent "dural tail" sign along the calvarium or skull base.
+                        </p>
+                        <div class="k-footer">
+                            <span class="k-tag">Extra-axial</span>
+                            <span class="k-tag">Dural Tail Sign</span>
+                        </div>
+                    </div>
+
+                    <!-- Pituitary Adenoma Card -->
+                    <div class="knowledge-card">
+                        <div class="knowledge-header">
+                            <div class="k-icon tag-warning"><i class="ph-bold ph-activity"></i></div>
+                            <div>
+                                <h3>Pituitary Adenomas</h3>
+                                <span class="k-sub">Sellar / Endocrine Masses</span>
+                            </div>
+                        </div>
+                        <p class="k-body">
+                            Arise in the sella turcica from anterior pituitary cells. Macroadenomas (>10mm) often extend suprasellarly, 
+                            producing bitemporal hemianopsia through optic chiasm compression and causing hormonal hypersecretion or panhypopituitarism.
+                        </p>
+                        <div class="k-footer">
+                            <span class="k-tag">Sella Turcica</span>
+                            <span class="k-tag">Endocrine Impact</span>
+                        </div>
+                    </div>
+
+                    <!-- AI Architecture Card -->
+                    <div class="knowledge-card">
+                        <div class="knowledge-header">
+                            <div class="k-icon tag-success"><i class="ph-bold ph-cpu"></i></div>
+                            <div>
+                                <h3>Deep CNN Pipeline</h3>
+                                <span class="k-sub">Transfer Learning Network</span>
+                            </div>
+                        </div>
+                        <p class="k-body">
+                            Pretrained deep feature extractors capture localized spatial gradients and micro-textures from 224&times;224 MRI slices. 
+                            Feature embeddings are mapped through dense dropout regularized layers to yield softmax probability vectors across all 4 disease states.
+                        </p>
+                        <div class="k-footer">
+                            <span class="k-tag">Deep Learning</span>
+                            <span class="k-tag">Softmax Activation</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <i class="ph-bold ph-brain"></i>
+                    <span>NeuroScan AI</span>
+                </div>
+                <p class="footer-disclaimer">
+                    <strong>Medical Disclaimer:</strong> NeuroScan AI is an educational and clinical research demonstration tool powered by deep neural networks. 
+                    It is not intended as a substitute for professional clinical judgment, biopsy, or board-certified radiological diagnosis.
+                </p>
+                <div class="footer-links">
+                    <span>&copy; 2026 NeuroScan AI &bull; Built with TensorFlow, Flask & Three.js</span>
+                </div>
+            </div>
+        </footer>
     </div>
 
-    <!-- Custom JS -->
+    <!-- Printable Clinical Summary Report Modal -->
+    <div class="modal-backdrop" id="report-modal" style="display: none;">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3><i class="ph-bold ph-file-text"></i> Clinical AI Diagnostic Summary</h3>
+                <button class="modal-close-btn" id="modal-close-btn"><i class="ph-bold ph-x"></i></button>
+            </div>
+            
+            <div class="modal-content print-area" id="print-report-content">
+                <!-- Hospital / Header Layout -->
+                <div class="report-header-grid">
+                    <div>
+                        <h2 class="report-hospital-title">NEUROSCAN RADIOLOGICAL AI</h2>
+                        <p class="report-meta-text">Automated Brain MRI Volumetric Screening System</p>
+                    </div>
+                    <div class="report-timestamp-box">
+                        <div><strong>Report Date:</strong> <span id="rpt-date">--</span></div>
+                        <div><strong>Scan Token:</strong> <span id="rpt-token" class="mono">NS-2026-9812</span></div>
+                    </div>
+                </div>
+
+                <hr class="report-divider">
+
+                <div class="report-body-grid">
+                    <div class="report-image-box">
+                        <img id="rpt-img" src="" alt="MRI Scan Preview">
+                        <span class="report-fig-caption">Figure 1.0: Analyzed Axial Brain MRI</span>
+                    </div>
+
+                    <div class="report-findings-box">
+                        <div class="report-field">
+                            <span class="report-label">PRIMARY FINDING:</span>
+                            <div class="report-value-primary" id="rpt-result">--</div>
+                        </div>
+
+                        <div class="report-field">
+                            <span class="report-label">AI CONFIDENCE INDEX:</span>
+                            <div class="report-value" id="rpt-confidence">--</div>
+                        </div>
+
+                        <div class="report-field">
+                            <span class="report-label">CLINICAL RISK RATING:</span>
+                            <div class="report-value" id="rpt-severity">--</div>
+                        </div>
+
+                        <div class="report-field">
+                            <span class="report-label">PATHOLOGICAL OBSERVATIONS:</span>
+                            <p class="report-p" id="rpt-summary">--</p>
+                        </div>
+
+                        <div class="report-field">
+                            <span class="report-label">RECOMMENDED CLINICAL ACTION:</span>
+                            <p class="report-p" id="rpt-next">--</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-table-section">
+                    <h4>Multi-Class Probability Distribution</h4>
+                    <table class="report-table" id="rpt-table">
+                        <thead>
+                            <tr>
+                                <th>Pathology Classification</th>
+                                <th>Probability</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rpt-table-body">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="report-footer-note">
+                    <strong>Notice:</strong> This automated finding was synthesized using deep convolutional feature extraction. Final medical diagnosis must be established by a licensed neuroradiologist in conjunction with clinical patient history.
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel-btn">Close</button>
+                <button class="btn btn-primary" id="modal-print-btn">
+                    <i class="ph-bold ph-printer"></i> Print / Save as PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Core Script -->
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

@@ -1,4 +1,9 @@
+import os
 import sys
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if 'KERAS_HOME' not in os.environ:
+    os.environ['KERAS_HOME'] = os.path.join(BASE_DIR, '.keras')
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -13,8 +18,9 @@ def examine_model():
     print("========================================")
     
     try:
-        print("\n[1] Loading model from models/model.h5...")
-        model = load_model('models/model.h5')
+        model_path = os.path.join(BASE_DIR, 'models', 'model.h5')
+        print(f"\n[1] Loading model from {model_path}...")
+        model = load_model(model_path)
         print("✅ Model loaded successfully!")
 
         print("\n[2] Model Architecture Summary")
