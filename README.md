@@ -1,3 +1,7 @@
+<img src=".github/project-cover.svg" width="100%" alt="MRI Classifier · Classify sample scans with a four-label Keras model.">
+
+[Inference](main.py) · [Training](train.py) · [Evaluation](evaluate_model.py)
+
 # Brain tumor classification · MRI research demo
 
 A Flask app that runs a Keras image classifier on sample MRI scans. The four output labels are glioma, meningioma, pituitary and no tumor.
